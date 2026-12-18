@@ -1,6 +1,6 @@
 # Xilinx DSP48A1 Arithmetic Slice (Verilog)
 
-Parameterizable RTL implementation of the **Xilinx DSP48A1** arithmetic slice in Verilog HDL, verified with **Siemens QuestaSim** and synthesized in **Xilinx Vivado** targeting the **Basys 3** FPGA board.
+Parameterizable RTL implementation of the **Xilinx DSP48A1** arithmetic slice in Verilog HDL, verified with **Siemens QuestaSim** and synthesized in **Xilinx Vivado (2018.2)** on Artix-7 (`7a200tffg1156-3`) with a reference **Basys 3** constraints file.
 
 ## Architecture & Key Features
 - **Configurable Pipeline Registers:** Parameterized `A0REG`, `A1REG`, `B0REG`, `B1REG`, `CREG`, `DREG`, `MREG`, `PREG`, `CARRYINREG`, `CARRYOUTREG`, and `OPMODEREG` stages with selectable synchronous/asynchronous reset (`RSTTYPE`, default `"SYNC"`).
@@ -17,8 +17,8 @@ Parameterizable RTL implementation of the **Xilinx DSP48A1** arithmetic slice in
   - `DFF_syncrst.v` & `DFF_asyncrst.v` — Flip-flop stages with synchronous and asynchronous reset
 - `tb/` — `DSP48A1_tb.v` (testbench)
 - `sim/` — `run.do` (QuestaSim simulation script)
-- `constraints/` — `Constraints_basys3_ref.xdc` (Basys 3 Vivado constraints)
-- `reports/` — [`DSP48A1_utilization_synth.rpt`](reports/DSP48A1_utilization_synth.rpt) (Vivado synthesis utilization report)
+- `constraints/` — `Constraints_basys3_ref.xdc` (reference Basys 3 Vivado constraints)
+- `reports/` — [`DSP48A1_utilization_synth.rpt`](reports/DSP48A1_utilization_synth.rpt) (Vivado synthesis utilization report, `7a200tffg1156-3`)
 - `docs/` — [`DSP_Project.pdf`](docs/DSP_Project.pdf) (full report, waveforms, and screenshots)
 
 ## Verification (QuestaSim)
@@ -28,7 +28,6 @@ The testbench (`tb/DSP48A1_tb.v`) exercises reset behavior and core datapaths, i
 - **Path 3:** `P`-feedback path
 - **Path 4:** Concatenation / `PCIN` path
 
-### Running the Simulation
-Open QuestaSim from the repository root and execute:
-```tcl
-do sim/run.do
+## Synthesis & Documentation
+- **Vivado Synthesis Report (`7a200tffg1156-3`, Vivado 2018.2):** [`reports/DSP48A1_utilization_synth.rpt`](reports/DSP48A1_utilization_synth.rpt) *(synthesized using `7a200tffg1156-3`; a reference Basys 3 `.xdc` file is included under `constraints/`).*
+- **Full Project Report (Waveforms & Screenshots):** [`docs/DSP_Project.pdf`](docs/DSP_Project.pdf)
